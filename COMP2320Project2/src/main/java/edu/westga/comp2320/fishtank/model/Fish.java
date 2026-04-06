@@ -1,28 +1,50 @@
 package edu.westga.comp2320.fishtank.model;
 
-import java.util.Random;
-
+import edu.westga.comp2320.fishtank.view.FishSprite;
 import edu.westga.comp2320.fishtank.view.TigerSharkSprite;
+import edu.westga.comp2320.fishtank.view.GoldfishSprite;
 import edu.westga.comp2320.fishtank.view.Water;
+
+import java.util.Random;
 
 /**
  * Class Fish maintains a fish in the fish tank.
- *
- * @author COMP2320
  */
 public class Fish {
+
     private static final int X_MOVEMENT = 5;
     private static final int Y_MOVEMENT = 5;
 
-    private TigerSharkSprite sprite;
+    private static final String[] NAMES = {
+            "Nemo", "Dory", "Marlin", "Bubbles", "Finley",
+            "Splash", "Coral", "Ariel", "Flounder", "Blue",
+            "Shadow", "Flash", "Goldie", "Sunny", "Wave",
+            "Pebble", "River", "Skye", "Storm", "Tide"
+    };
+
+    private FishSprite sprite;
     private Random rand;
+    private String name;
+    private int age;
 
     /**
      * Instantiates a new fish.
      */
     public Fish() {
         this.rand = new Random();
-        this.sprite = new TigerSharkSprite();
+
+        // RANDOM TYPE
+        if (this.rand.nextBoolean()) {
+            this.sprite = new TigerSharkSprite();
+        } else {
+            this.sprite = new GoldfishSprite();
+        }
+
+        // RANDOM NAME
+        this.name = NAMES[this.rand.nextInt(NAMES.length)];
+
+        // RANDOM AGE 0–10
+        this.age = this.rand.nextInt(11);
 
         int startingX = Water.TANK_WIDTH / 2 - (int) (this.getWidth() / 2);
         int startingY = Water.TANK_HEIGHT / 2 - (int) (this.getHeight() / 2);
@@ -31,55 +53,31 @@ public class Fish {
         this.sprite.setLayoutY(startingY);
     }
 
-    /**
-     * Has the fish swim by moving the fish to a new position.
-     *
-     * @pre none
-     * @post none
-     */
-    public void move() {
-        int xMovement = this.rand.nextInt(X_MOVEMENT + 1) + X_MOVEMENT;
-        int yMovement = this.rand.nextInt(2 * Y_MOVEMENT + 1) - Y_MOVEMENT;
-
-        this.sprite.setLayoutX(this.sprite.getLayoutX() + xMovement);
-        this.sprite.setLayoutY(this.sprite.getLayoutY() + yMovement);
-    }
-
-    /**
-     * Gets the sprite (view) of the fish.
-     *
-     * @return the sprite
-     * @pre none
-     * @post none
-     */
-    public TigerSharkSprite getSprite() {
+    public FishSprite getSprite() {
         return this.sprite;
     }
 
-    /**
-     * Gets the width of the fish.
-     *
-     * @return the width of the fish
-     * @pre none
-     * @post none
-     */
     public double getWidth() {
         return this.sprite.getWidth();
     }
 
-    /**
-     * Gets the height of the fish.
-     *
-     * @return the height of the fish.
-     * @pre none
-     * @post none
-     */
     public double getHeight() {
         return this.sprite.getHeight();
     }
 
+    public void update() {
+        double newX = this.sprite.getLayoutX() + (this.rand.nextInt(3) - 1) * X_MOVEMENT;
+        double newY = this.sprite.getLayoutY() + (this.rand.nextInt(3) - 1) * Y_MOVEMENT;
+
+        this.sprite.setLayoutX(newX);
+        this.sprite.setLayoutY(newY);
+    }
+
+    /**
+     * String output for fish
+     */
     @Override
     public String toString() {
-        return this.sprite.getClass().getSimpleName();
+        return this.name + " (" + this.sprite.getType() + ", Age: " + this.age + ")";
     }
 }

@@ -1,5 +1,8 @@
 package edu.westga.comp2320.fishtank.model;
 
+import java.util.List;
+import java.util.ArrayList;
+
 /**
  * Class TankManager stores and manages the fish and any other object
  * that can be placed in the tank.
@@ -8,7 +11,7 @@ package edu.westga.comp2320.fishtank.model;
  */
 public class TankManager {
 
-    private Fish fish;
+    private List<Fish> fishList;
 
     /**
      * Instantiates a new tank manager.
@@ -17,16 +20,19 @@ public class TankManager {
      * @post none
      */
     public TankManager() {
+        this.fishList = new ArrayList<>();
     }
 
     /**
-     * Adds a fish to the tank.
+     * Adds fish to the tank.
      *
      * @pre none
      * @post getFish() != null
      */
-    public void addFishToTank() {
-        this.fish = new Fish();
+    public void addFishToTank(int numberOfFish) {
+        for (int i = 0; i < numberOfFish; i++) {
+            this.fishList.add(new Fish());
+        }
     }
 
     /**
@@ -36,7 +42,9 @@ public class TankManager {
      * @post none
      */
     public void update() {
-        this.fish.move();
+        for (Fish fish : this.fishList) {
+            fish.update();
+        }
     }
 
     /**
@@ -46,7 +54,7 @@ public class TankManager {
      * @pre none
      * @post none
      */
-    public Fish getFish() {
-        return this.fish;
+    public List<Fish> getFish() {
+        return this.fishList;
     }
 }
